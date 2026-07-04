@@ -1,0 +1,12 @@
+{
+  "destinations": [
+    {
+      "name": "BTP_ABAP_BACKEND",
+      "url": "https://<your-subaccount>.authentication.<region>.hana.ondemand.com",
+      "forwardAuthToken": false,
+      "username": "<your-btp-user>",
+      "password": "<your-btp-password>"
+    }
+  ],
+  "BTP_ABAP_URL": "https://<your-abap-instance>.abap.<region>.hana.ondemand.com"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "globe-poc-managegwo",
+  "version": "1.0.0",
+  "description": "Fiori Elements UI5 app for Globe Work Order management (ZUI_RAP_MANAGEGWO)",
+  "private": true,
+  "scripts": {
+    "start": "ui5 serve --config ui5.yaml --open index.html",
+    "start-local": "ui5 serve --config ui5-local.yaml --open index.html"
+  },
+  "devDependencies": {
+    "@sap/ux-ui5-tooling": "^1",
+    "@ui5/cli": "^3"
+  },
+  "ui5": {
+    "dependencies": [
+      "@sap/ux-ui5-tooling"
+    ]
+  }
+}

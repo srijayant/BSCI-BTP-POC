@@ -1,0 +1,17 @@
+{
+  "xsappname": "globe-poc-ui5-abap",
+  "tenant-mode": "dedicated",
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.User",
+      "description": "Globe POC user"
+    }
+  ],
+  "role-templates": [
+    {
+      "name": "User",
+      "description": "Globe POC user role",
+      "scope-references": ["$XSAPPNAME.User"]
+    }
+  ]
+}

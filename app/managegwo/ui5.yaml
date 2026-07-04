@@ -1,0 +1,38 @@
+# UI5 dev server proxy: connects the local UI5 server to the Cloud ABAP (RAP) backend.
+# Set BTP_ABAP_URL in default-env.json or export it before running npm start.
+specVersion: "3.1"
+metadata:
+  name: globe.poc.managegwo
+type: application
+framework:
+  name: SAPUI5
+  version: "1.120.0"
+  libraries:
+    - name: sap.m
+    - name: sap.ui.core
+    - name: sap.fe.templates
+    - name: sap.ushell
+server:
+  customMiddleware:
+    - name: fiori-tools-proxy
+      afterMiddleware: compression
+      configuration:
+        ignoreCertError: false
+        ui5:
+          path:
+            - /resources
+            - /test-resources
+          url: https://ui5.sap.com
+        backend:
+          - path: /sap
+            destination: BTP_ABAP_BACKEND
+    - name: fiori-tools-appreload
+      afterMiddleware: compression
+      configuration:
+        port: 35729
+        path: webapp
+    - name: fiori-tools-preview
+      afterMiddleware: fiori-tools-appreload
+      configuration:
+        component: globe.poc.managegwo
+        ui5Theme: sap_horizon

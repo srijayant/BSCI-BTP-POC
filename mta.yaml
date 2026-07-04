@@ -1,0 +1,53 @@
+_schema-version: "3.3"
+ID: globe-poc-ui5-abap
+version: 1.0.0
+description: Connect UI5 frontend to Cloud ABAP (RAP) backend for Globe Work Orders
+
+parameters:
+  enable-parallel-deployments: true
+
+modules:
+  - name: globe-poc-managegwo-ui
+    type: html5
+    path: app/managegwo
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm ci
+        - npm run build --if-present
+      supported-platforms: []
+
+  - name: globe-poc-approuter
+    type: approuter.nodejs
+    path: app/router
+    parameters:
+      keep-existing-routes: true
+      disk-quota: 256M
+      memory: 256M
+    requires:
+      - name: globe-poc-auth
+      - name: html5-repo-runtime
+      - name: BTP_ABAP_BACKEND
+        group: destinations
+        properties:
+          name: BTP_ABAP_BACKEND
+          url: ~{url}
+          forwardAuthToken: true
+
+resources:
+  - name: globe-poc-auth
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-plan: application
+      path: ./xs-security.json
+
+  - name: html5-repo-runtime
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-plan: app-runtime
+
+  - name: BTP_ABAP_BACKEND
+    type: org.cloudfoundry.user-provided-service
