@@ -1,0 +1,12 @@
+{
+  "name": "globe-poc-approuter",
+  "version": "1.0.0",
+  "description": "Approuter connecting UI5 frontend to Cloud ABAP OData backend",
+  "private": true,
+  "dependencies": {
+    "@sap/approuter": "^16"
+  },
+  "scripts": {
+    "start": "node node_modules/@sap/approuter/approuter.js"
+  }
+}
